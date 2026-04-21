@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": ["instructions.md"],
+  "instructions": ["/home/dev/.config/opencode/instructions.md"],
   "model": "ollama/qwen3.6:35b",
   "provider": {
     "ollama": {
@@ -31,21 +31,6 @@
     }
   },
   "agent": {
-    "plan": {
-      "permission": {
-        "todowrite": "allow",
-        "question": "allow",
-        "edit": "ask"
-      }
-    },
-    "build": {
-      "prompt": "{file:prompts/build.md}",
-      "permission": {
-        "todowrite": "allow",
-        "edit": "allow",
-        "bash": "allow"
-      }
-    },
     "explore": {
       "model": "ollama/qwen3.6:35b",
       "think": false

@@ -56,8 +56,11 @@ RUN mkdir -p /home/${USERNAME}/.config/opencode/skills \
     && chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.config \
     && chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.local
 
-# Documentation Inclusion
+# Agents and Skills Inclusion
+COPY agents/ /home/${USERNAME}/.config/opencode/agents/
+COPY skills/ /home/${USERNAME}/.config/opencode/skills/
 COPY opencode.json /home/${USERNAME}/.config/opencode/opencode.json
+RUN chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.config/opencode
 
 USER ${USERNAME}
 
