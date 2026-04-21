@@ -192,8 +192,8 @@ podman build \
 	-t "${IMAGE_NAME}" \
 	--build-arg USER_UID="$(id -u)" \
 	--build-arg USER_GID="$(id -g)" \
-	-f "${REPO_ROOT}/Container/Dockerfile" \
-	"${REPO_ROOT}/Container"
+	-f "${SCRIPT_DIR}/Container/Dockerfile" \
+	"${SCRIPT_DIR}/Container"
 
 if [[ "$BUILD_ONLY" == true ]]; then
 	echo "✅ Image built successfully: ${IMAGE_NAME}"

@@ -7,7 +7,7 @@ ARG USER_GID=${USER_UID}
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Core dev tools
-RUN apt-get -o update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     curl \
     wget \
@@ -51,9 +51,9 @@ RUN curl -fsSL https://opencode.ai/install | bash \
 # Documentation Inclusion
 COPY opencode.json /home/{USERNAME}/.config/opencode/opencode.json
 
-USER {USERNAME}
+USER ${USERNAME}
 
 # Set workspace as the default working directory
 WORKDIR /workspace
 
-ENTRYPOINT ["bash"]
+CMD ["bash"]

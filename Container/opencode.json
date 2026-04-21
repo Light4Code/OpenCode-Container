@@ -7,7 +7,9 @@
       "models": {
         "qwen3.6:35b": {
           "name": "qwen3.6:35b",
-          "contextWindow": 131072
+          "limit": {
+            "context": 65536
+          }
         }
       },
       "name": "Ollama",
