@@ -200,9 +200,6 @@ if [[ "$BUILD_ONLY" == true ]]; then
 	exit 0
 fi
 
-# Remove existing container
-podman rm -f "${CONTAINER_NAME}" 2>/dev/null || true
-
 # --- Step 8: Launch container ---
 echo ""
 echo "🚀 Starting container: ${CONTAINER_NAME}..."
@@ -212,10 +209,10 @@ exec podman run -it --rm \
 	--security-opt=label=disable \
 	--tmpfs /tmp:rw,size=1G,mode=1777 \
 	-v "${SOURCE_DIR}:${WORKSPACE_DIR}" \
-	-v "${OPENCODE_DATA_DIR}:/home/vscode/.local/share/opencode" \
-	-v "${NPM_CACHE_VOLUME}:/home/vscode/.npm" \
+	-v "${OPENCODE_DATA_DIR}:/home/dev/.local/share/opencode" \
+	-v "${NPM_CACHE_VOLUME}:/home/dev/.npm" \
 	-v "${NODE_MODULES_VOLUME}:${WORKSPACE_DIR}/node_modules" \
-	-e "HOME=/home/vscode" \
+	-e "HOME=/home/dev" \
 	-e "GIT_AUTHOR_NAME=${GIT_USER_NAME:-}" \
 	-e "GIT_AUTHOR_EMAIL=${GIT_USER_EMAIL:-}" \
 	-e "GIT_COMMITTER_NAME=${GIT_USER_NAME:-}" \

@@ -48,8 +48,16 @@ RUN npm install -g \
 RUN curl -fsSL https://opencode.ai/install | bash \
     && mv /root/.opencode/bin/opencode /usr/bin/opencode
 
+# Workspace and config directories
+RUN mkdir -p /workspaces && chown ${USERNAME}:${USERNAME} /workspaces
+RUN mkdir -p /home/${USERNAME}/.config/opencode/skills \
+    && mkdir -p /home/${USERNAME}/.config/opencode/agents \
+    && mkdir -p /home/${USERNAME}/.local/share/opencode \
+    && chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.config \
+    && chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.local
+
 # Documentation Inclusion
-COPY opencode.json /home/{USERNAME}/.config/opencode/opencode.json
+COPY opencode.json /home/${USERNAME}/.config/opencode/opencode.json
 
 USER ${USERNAME}
 
